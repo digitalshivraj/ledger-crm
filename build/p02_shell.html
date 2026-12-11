@@ -1,0 +1,65 @@
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient></defs></svg>
+<a class="skip" href="#content">Skip to content</a>
+
+<!-- ===== Login ===== -->
+<div id="login" class="login">
+  <div class="l">
+    <div class="login-mark"><div class="mark">L</div><div><b>Ledger</b><span>Broker back office</span></div></div>
+    <div>
+      <h1 style="font-size:28px;line-height:1.2">Sign in to the desk</h1>
+      <p class="muted" style="margin-top:6px">For admins, sub-admins and marketing partners. Every sign-in is recorded with IP and device.</p>
+    </div>
+    <form id="loginForm" class="form one" novalidate>
+      <div class="fld"><label for="lg-email">Work email <span class="req">*</span></label><input id="lg-email" type="email" autocomplete="username" value="admin@ledgerfx.example"></div>
+      <div class="fld"><label for="lg-pass">Password <span class="req">*</span></label><input id="lg-pass" type="password" autocomplete="current-password" value="demo-password-2026"></div>
+      <div class="fld"><label for="lg-otp">Authenticator code <span class="req">*</span></label><input id="lg-otp" inputmode="numeric" autocomplete="one-time-code" class="mono" value="482 913"><span class="help">Two-factor is required on every back-office login.</span></div>
+      <div id="lg-err" class="alert bad hidden" role="alert"></div>
+      <button class="btn p" type="submit" style="height:42px;font-size:14px">Sign in</button>
+    </form>
+    <p class="sm faint">Demo environment. All clients, accounts and money on this page are sample data.</p>
+  </div>
+  <div class="r" aria-hidden="true">
+    <canvas id="loginCanvas"></canvas>
+    <div class="float" style="top:15%;right:9%;width:250px"><div class="eyebrow">Inbox · withdrawal #4721</div><div style="margin-top:6px;display:flex;justify-content:space-between"><span>Second approver needed</span><span class="mono" style="color:#F87171">−$9,800</span></div></div>
+    <div class="float" style="top:36%;left:8%;width:230px;animation-delay:-2s"><div class="eyebrow">Copilot</div><div style="margin-top:6px">All 5 checks pass. Bank verified 41 days ago. Safe to approve.</div></div>
+    <div class="ov">
+      <h2>Every request, every client, every lot. One desk.</h2>
+      <p>Approvals with the rules checked for you, a client view that shows the whole story, and an IB network you can see level by level.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== App ===== -->
+<div id="app" class="app hidden">
+  <aside class="sb" id="sb" aria-label="Main navigation">
+    <button class="ws" id="wsBtn" aria-haspopup="menu"><div class="mark">L</div><div style="min-width:0"><b>LedgerFX</b><span id="wsSub">Master workspace</span></div><svg class="ic s" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></button>
+    <button class="sb-search" id="sbSearch"><svg class="ic s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search<kbd>Ctrl K</kbd></button>
+    <nav class="sb-nav" id="nav"></nav>
+    <div class="sb-foot">
+      <a class="setup-mini" href="#setup" id="setupMini"></a>
+      <div class="me"><div class="av" style="background:#15803D">AG</div><div class="who"><b>Agile Global</b><span>Super admin</span></div><button class="ibtn sm" id="themeBtn" aria-label="Switch theme"></button><button class="ibtn sm" id="logoutBtn" aria-label="Sign out"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="tb">
+      <button class="ibtn only-m" id="navBtn" aria-label="Open navigation"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="tb-r">
+        <span class="live" id="liveChip"><i></i><span id="liveTxt">Live</span></span>
+        <button class="ai-btn" id="aiBtn" aria-label="Open Copilot"><svg class="spark-ic" viewBox="0 0 24 24"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6zM19 14l.9 2.6L22 17.5l-2.1.9L19 21l-.9-2.6L16 17.5l2.1-.9z"/></svg><span class="t">Copilot</span></button>
+        <button class="ibtn" id="bellBtn" aria-label="Notifications" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot" id="bellDot"></span></button>
+        <button class="btn p" id="newBtn" aria-haspopup="menu"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
+      </div>
+    </header>
+    <main class="content" id="content" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-h"><div style="min-width:0;flex:1"><h2 id="sheetTitle">Sheet</h2><div class="sub" id="sheetSub"></div></div><button class="ibtn sm" id="sheetClose" aria-label="Close"><svg class="ic s" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="sheet-b" id="sheetBody"></div><div class="sheet-f" id="sheetFoot"></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+<div class="menu" id="menu" role="menu"></div>
+<div class="palette" id="palette" role="dialog" aria-label="Search and commands"><div class="box"><div class="pin"><svg class="ic l" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="palIn" placeholder="Search clients, MT5 logins, tickets, or type a command…" autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div><div class="res" id="palRes"></div><div class="pf"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Ctrl J</kbd> Copilot</span></div></div></div>
+<aside class="cop" id="cop" role="dialog" aria-label="Copilot"><div class="cop-h"><div class="orb"><svg class="ic" viewBox="0 0 24 24" style="stroke:#03140A"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/></svg></div><div style="flex:1;min-width:0"><b>Copilot</b><span>Reads the same ledger you do. Prototype answers are rule-based.</span></div><button class="ibtn sm" id="copClose" aria-label="Close Copilot"><svg class="ic s" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="cop-b" id="copBody" aria-live="polite"></div><div class="cop-s" id="copSugg"></div><form class="cop-f" id="copForm"><input id="copIn" placeholder="Ask about approvals, a client, an IB…" autocomplete="off" aria-label="Ask Copilot"><button class="btn p" type="submit">Ask</button></form></aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>

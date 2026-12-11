@@ -3,7 +3,7 @@
 let _s=20260928;const rnd=()=>{_s=(_s*1664525+1013904223)%4294967296;return _s/4294967296};
 const pick=a=>a[Math.floor(rnd()*a.length)];const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
 const pad=(n,w=2)=>String(n).padStart(w,'0');
-const TODAY=new Date('2026-09-28T12:00:00');
+const TODAY=new Date();TODAY.setSeconds(0,0);
 const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const daysAgo=n=>{const d=new Date(TODAY);d.setDate(d.getDate()-n);return d};
 const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -51,17 +51,18 @@ const TX=[];let txid=1;
 const METHODS=['bank','upi','usdt-trc20','cash','admin'];
 const statusPick=()=>{const r=rnd();return r<.72?'Approved':r<.9?'Pending':'Rejected'};
 for(let i=0;i<220;i++){const c=pick(CLIENTS);const accs=mt5Of(c.id);const kind=rnd()<.5?'deposit':rnd()<.75?'withdraw':rnd()<.5?'ib_withdraw':'transfer';const d=daysAgo(Math.floor(rnd()*rnd()*90));const st=statusPick();
-  const t={id:txid++,kind,clientId:c.id,mt5:accs.length&&rnd()<.7?pick(accs).login:'Wallet',amount:+(kind==='ib_withdraw'?ri(20,2500):ri(10,12000)).toFixed(2),method:pick(METHODS),note:'',comment:'',status:st,date:dstr(d),ts:d.getTime()+ri(0,86399000),by:st==='Pending'?'':pick(['Agile Global','EVR','Finance desk']),proof:kind==='deposit'&&rnd()<.6,marketing:c.marketing,to:'',from:'',reason:st==='Rejected'?pick(['Bank name does not match KYC name','Amount exceeds free margin','Duplicate of #'+ri(1,200),'Proof unreadable']):''};
+  const t={id:txid++,kind,clientId:c.id,mt5:accs.length&&rnd()<.7?pick(accs).login:'Wallet',amount:+(kind==='ib_withdraw'?ri(20,2500):ri(10,12000)).toFixed(2),method:pick(METHODS),note:'',comment:'',status:st,date:dstr(d),ts:d.getTime()-ri(0,86399000),by:st==='Pending'?'':pick(['Agile Global','EVR','Finance desk']),proof:kind==='deposit'&&rnd()<.6,marketing:c.marketing,to:'',from:'',reason:st==='Rejected'?pick(['Bank name does not match KYC name','Amount exceeds free margin','Duplicate of #'+ri(1,200),'Proof unreadable']):''};
   if(kind==='withdraw'){t.to=pick(['bank','usdt-trc20','upi']);t.note=pick(['Please process','Withdraw by admin','Profit booking','Urgent'])}
   if(kind==='ib_withdraw'){if(!c.isIB){t.clientId=pick(IBS).clientId}t.to=rnd()<.5?'mt5':'bank';t.note='IB commission payout'}
   if(kind==='transfer'){const a=accs.length?pick(accs).login:'Wallet';t.from=a;t.to=accs.length>1?accs.find(m=>m.login!==a).login:'Wallet';t.status='Approved'}
   if(kind==='deposit'){t.note=pick(['Deposit by admin','Gateway callback','Manual bank transfer','UPI ref '+ri(100000000,999999999)])}
   TX.push(t)}
-TX.forEach(t=>{if(t.status==='Pending'){const d=daysAgo(Math.floor(rnd()*rnd()*9));t.date=dstr(d);t.ts=d.getTime()+ri(0,86399000)}});
+TX.forEach(t=>{if(t.status==='Pending'){const d=daysAgo(Math.floor(rnd()*rnd()*9));t.date=dstr(d);t.ts=d.getTime()-ri(0,86399000)}});
 CLIENTS.forEach(c=>{if(!TX.some(t=>t.clientId===c.id&&t.kind==='deposit'&&t.status==='Approved'))c.lots=0});IBS.forEach(ib=>{ib.lots=+CLIENTS.filter(c=>c.ibId===ib.clientId).reduce((s,c)=>s+c.lots,0).toFixed(2)});
 TX.sort((a,b)=>b.ts-a.ts);
 /* force a few pending big withdrawals that need a checker */
-TX.filter(t=>t.kind==='withdraw'&&t.status==='Pending').slice(0,3).forEach((t,i)=>{t.amount=[4200,1650,9800][i];t.makerBy='Agile Global';t.needsChecker=true;const d=daysAgo([3,1,2][i]);t.date=dstr(d);t.ts=d.getTime()+3600000*(9+i)});
+TX.filter(t=>t.kind==='withdraw'&&t.status==='Pending').slice(0,3).forEach((t,i)=>{t.amount=[4200,1650,9800][i];t.makerBy='Agile Global';t.needsChecker=true;const d=daysAgo([3,1,2][i]);t.date=dstr(d);t.ts=d.getTime()-3600000*(2+i)});
+TX.forEach(t=>{t.date=dstr(new Date(t.ts))});
 const WALLET_HIST=TX.filter(t=>t.kind==='transfer').slice(0,30).map((t,i)=>({id:i+1,clientId:t.clientId,method:t.from,to:t.to,amount:t.amount,note:pick(['Saving profit','For SL','Top-up','saving profit']),date:t.date}));
 const BONUS=MT5.filter(m=>m.credit>0).map((m,i)=>({id:i+1,mt5:m.login,clientId:m.clientId,amount:m.credit,equity:m.equity,type:'IN',comment:pick(['Credit','Welcome bonus 30%','Loyalty']),date:dstr(daysAgo(ri(1,200))),by:'Agile Global'}));
 BONUS.push({id:BONUS.length+1,mt5:MT5[3].login,clientId:MT5[3].clientId,amount:50,equity:MT5[3].equity,type:'OUT',comment:'Bonus removed: withdrawal requested',date:dstr(daysAgo(4)),by:'Finance desk'});

@@ -1,19 +1,28 @@
 # Ledger Broker CRM
 
-Forex broker back-office CRM prototype. Single-page, no backend, all figures are sample data.
+Back office for a forex broker: one Inbox for every approval with the business rules checked before anyone clicks, a full client view, MT5 accounts, a unified money ledger, the IB network and commission plans, KYC and risk, reports, campaigns and settings. Sample data only. No backend.
 
-**Modules:** Dashboard with Copilot insights, Action Center (one approval queue), Management Report, User Management (Client 360, KYC, bank details, credential resets), Bonus, IB Management (7-level commission, tree), Group Management, Virtual Accounts, Transactions (deposit / withdraw / IB payout / internal transfer with a review step), Marketing sub-CRM, Email, News, Notifications, Rewards, 9 reports, Risk Reports, Tickets, Settings (Business Rules, MT5 servers, white-label brands, audit log), Sub Admin with permission matrix.
-
-**Copilot** (top bar, floating orb, or Ctrl+J) answers questions over the ledger. Rule-based in this prototype.
-
-**Business rules:** 32 guards on money out, money in, identity, IB structure and data integrity. See Settings → Business Rules in the app.
-
-## Demo login
-Any email, any password, any 6-digit code in the authenticator field.
+Live: https://ledger-crm-pi.vercel.app
 
 ## Structure
-- `index.html` — the built page (what gets deployed)
-- `build/` — the source parts; `./build.sh` concatenates them into `index.html`
 
-## Deploy
-Static. Works on Vercel, GitHub Pages, Netlify or any web server: serve `index.html`.
+| Workspace | Screens |
+|---|---|
+| Overview | Home (Copilot brief, live activity, money flow), Inbox (deposits, withdrawals, IB payouts, KYC, banks, IB applications in one queue) |
+| Book | Clients (saved views, bulk actions), Client 360, Trading accounts, Money (one ledger) |
+| Partners | IB network (table and tree), Commission plans (cap meter and simulator), Marketing partners |
+| Risk | KYC & banks, Risk monitor, Audit trail |
+| Grow | Reports, Campaigns, Support |
+| Admin | Settings (general and limits, 32 business rules, MT5 servers, groups, team and roles, white-label brands), Setup guide |
+
+Keyboard: `Ctrl K` search, `Ctrl J` Copilot, `N` new, `?` shortcuts. In the Inbox: `J`/`K` move, `A` approve, `R` reject, `X` select.
+
+## Build
+
+The page is built from the numbered parts in `build/`:
+
+```
+./build.sh   # writes index.html
+```
+
+Open `index.html?demo` to skip the sign-in screen.
